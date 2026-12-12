@@ -15,7 +15,7 @@ on:
         required: false
         default: ''
       version:
-        description: 'Version tag for manual runs, e.g. v2.0.0'
+        description: 'Version tag for manual runs, e.g. v3.0.4'
         required: false
         default: ''
 
@@ -84,6 +84,13 @@ jobs:
               exit 1
             fi
           done
+          STYLE_VERSION=$(sed -n 's/.*Version:[[:space:]]*\([0-9][0-9.]*\).*/\1/p' "$DEPLOY_DIR/style.css" | head -1)
+          STABLE_TAG=$(sed -n 's/^Stable tag:[[:space:]]*\([0-9][0-9.]*\).*/\1/p' "$DEPLOY_DIR/readme.txt" | head -1)
+          CONST_VERSION=$(sed -n "s/.*COSMOSWP_VERSION', '\([0-9][0-9.]*\)'.*/\1/p" "$DEPLOY_DIR/functions.php" | head -1)
+          if [[ "$STYLE_VERSION" != "$V" || "$STABLE_TAG" != "$V" || "$CONST_VERSION" != "$V" ]]; then
+            echo "✗ Version parity failed (style=$STYLE_VERSION stable=$STABLE_TAG const=$CONST_VERSION tag=$V)"
+            exit 1
+          fi
           echo "✓ All preflight checks passed"
 
       - name: Deploy to WordPress.org SVN

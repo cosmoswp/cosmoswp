@@ -1,9 +1,9 @@
 {
   "name": "cosmoswp",
-  "version": "3.0.3",
+  "version": "3.0.4",
   "description": "Wordpress Anything Theme",
   "author": "cosmoswp",
-  "license": "ISC",
+  "license": "GPL-2.0-or-later",
   "scripts": {
     "build:grid": "wp-scripts build src/wpness-grid/wpness-grid.js --output-path=build/wpness-grid",
     "build:builder": "wp-scripts build src/customizer/builder/index.js --output-path=build/customizer/builder",
